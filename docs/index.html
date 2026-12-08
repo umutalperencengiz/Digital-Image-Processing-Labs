@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Image Processing Labs — a live MATLAB archive</title>
+  <meta name="description" content="Six MATLAB image-processing labs rebuilt as one live browser bench: thresholding, morphology, Hough lines and shape matching on the original images.">
+  <link rel="canonical" href="https://umutalperencengiz.github.io/Digital-Image-Processing-Labs/">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Umut Alperen Cengiz">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DIP Labs">
+  <meta property="og:title" content="Digital Image Processing Labs — a live MATLAB archive">
+  <meta property="og:description" content="Six MATLAB image-processing labs rebuilt as one live browser bench. Threshold, erode, thin, vote in Hough space and match shapes on the original images.">
+  <meta property="og:url" content="https://umutalperencengiz.github.io/Digital-Image-Processing-Labs/">
+  <meta property="og:image" content="https://umutalperencengiz.github.io/Digital-Image-Processing-Labs/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The DIP Labs bench splitting the Lena portrait between the original colour and a live Otsu binarization.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital Image Processing Labs — a live MATLAB archive">
+  <meta name="twitter:description" content="Thresholding, morphology, Hough lines and shape matching — six MATLAB labs, rebuilt to run in the browser.">
+  <meta name="twitter:image" content="https://umutalperencengiz.github.io/Digital-Image-Processing-Labs/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="DIP Labs, back to top">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-word">DIP<em>/</em>LABS</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a href="#bench">Bench</a>
+        <a href="#modules">Modules</a>
+        <a href="#matching">Shapes</a>
+        <a href="#plates">Plates</a>
+        <a href="#reference">Reference</a>
+        <a href="#files">Files</a>
+      </nav>
+      <div class="head-actions">
+        <a class="repo-link" href="https://github.com/umutalperencengiz/Digital-Image-Processing-Labs" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          <span>Repository</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ------------------------------------------------------------- hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="kicker"><span class="pulse"></span> MATLAB lab archive · rebuilt for the browser</p>
+          <h1>Digital image processing,<br>made <em>visible</em>.</h1>
+          <p class="hero-lead">Six lab folders of thresholding, morphology, Hough geometry and shape matching — rebuilt as one live bench. Pick an image, move a dial, and watch the pixels answer.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#bench">Open the bench <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#modules">Read the modules</a>
+          </div>
+          <ul class="hero-facts" aria-label="Archive facts">
+            <li><b>26</b> live operators</li>
+            <li><b>23</b> source frames</li>
+            <li><b>0</b> uploads</li>
+          </ul>
+        </div>
+
+        <figure class="hero-instrument reveal" aria-label="Live Otsu binarization of the Lena portrait">
+          <div class="instrument-bar">
+            <span class="instrument-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="instrument-title">bench / binarize</span>
+            <span class="instrument-live"><span class="pulse"></span> live</span>
+          </div>
+          <div class="hero-stage" id="hero-stage">
+            <canvas id="hero-source" aria-hidden="true"></canvas>
+            <div class="hero-result" id="hero-result"><canvas id="hero-output" aria-hidden="true"></canvas></div>
+            <div class="hero-divider" id="hero-divider"><i></i></div>
+            <span class="stage-tag tag-left">source</span>
+            <span class="stage-tag tag-right">otsu</span>
+          </div>
+          <div class="instrument-foot">
+            <canvas id="hero-hist" aria-hidden="true"></canvas>
+            <div class="instrument-stats">
+              <span><b id="hero-tau">τ —</b> threshold</span>
+              <span><b id="hero-ink">—</b> ink</span>
+              <span><b id="hero-ms">—</b> ms</span>
+            </div>
+          </div>
+          <figcaption>lena.jpg · global Otsu · drag the split</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <div class="hero-band reveal">
+          <div><span class="band-no">01</span><p><b>Six folders</b><span>Colour, morphology, Hough, matching, binarization</span></p></div>
+          <div><span class="band-no">02</span><p><b>Nine scripts</b><span>The original MATLAB, unchanged and downloadable</span></p></div>
+          <div><span class="band-no">03</span><p><b>No installs</b><span>Every operator runs locally in this tab</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ bench -->
+    <section class="section" id="bench">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">01 — The bench</p>
+            <h2>Ask the pixels <em>yourself</em>.</h2>
+          </div>
+          <p class="section-sub">Every operation is written from scratch in JavaScript and runs on a copy of the original frame. The histogram, the thresholds and the timings are real. Working copies are capped at 560 px for speed.</p>
+        </div>
+
+        <div class="bench-shell reveal" id="bench-app">
+          <div class="bench-top">
+            <div class="bench-id">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="bench-label">Bench</span>
+              <span class="bench-file" id="bench-file">lena.jpg</span>
+            </div>
+            <div class="bench-tools">
+              <button type="button" class="btn btn-quiet" id="bench-reset">Reset</button>
+              <button type="button" class="btn btn-quiet" id="bench-download">Download PNG</button>
+            </div>
+          </div>
+
+          <div class="bench-grid">
+            <aside class="source-rail" aria-label="Source images">
+              <div class="rail-head">
+                <span class="eyebrow">Source</span>
+                <span class="rail-count" id="source-count">23</span>
+              </div>
+              <div class="rail-scroll" id="image-rail"></div>
+            </aside>
+
+            <div class="stage-column">
+              <div class="stage-bar">
+                <span id="stage-title">lena.jpg</span>
+                <div class="seg" role="group" aria-label="View mode">
+                  <button type="button" id="view-split" class="is-on" aria-pressed="true">Split</button>
+                  <button type="button" id="view-result" aria-pressed="false">Result</button>
+                </div>
+              </div>
+              <div class="stage" id="stage" style="--ar: 1.13">
+                <canvas id="canvas-source" width="460" height="406" role="img" aria-label="Source image"></canvas>
+                <div class="stage-result" id="stage-result"><canvas id="canvas-result" width="460" height="406" role="img" aria-label="Processed result"></canvas></div>
+                <div class="stage-divider" id="stage-divider" role="slider" tabindex="0" aria-label="Comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+                <span class="stage-tag tag-left">source</span>
+                <span class="stage-tag tag-right" id="stage-tag-right">result</span>
+                <div class="stage-loading" id="stage-loading">reading pixels…</div>
+              </div>
+              <div class="probe" id="probe" aria-label="Pixel probe">
+                <span id="probe-xy">x — · y —</span>
+                <span id="probe-rgb">rgb —</span>
+                <span id="probe-gray">gray —</span>
+                <span id="probe-out">out —</span>
+              </div>
+              <div class="readout">
+                <div class="hist-wrap">
+                  <canvas id="histogram" width="480" height="72" aria-label="Grayscale histogram"></canvas>
+                  <span class="hist-label">histogram</span>
+                </div>
+                <div class="metrics" id="metrics"></div>
+              </div>
+            </div>
+
+            <aside class="control-column">
+              <div class="control-block">
+                <label class="eyebrow" for="op-select">Operation</label>
+                <div class="select-wrap">
+                  <select id="op-select"></select>
+                  <span class="select-caret" aria-hidden="true">▾</span>
+                </div>
+                <p class="op-desc" id="op-desc"></p>
+              </div>
+              <div class="control-block" id="params-block">
+                <span class="eyebrow">Parameters</span>
+                <div class="params" id="params"></div>
+              </div>
+              <div class="control-block frame-block">
+                <span class="eyebrow">Frame</span>
+                <p class="frame-dim" id="frame-dim">—</p>
+                <p class="frame-note" id="frame-note"></p>
+              </div>
+              <div class="control-block code-block">
+                <div class="code-head">
+                  <span class="eyebrow">MATLAB equivalent</span>
+                  <button type="button" class="copy-btn" id="copy-code">Copy</button>
+                </div>
+                <pre><code id="matlab-code"></code></pre>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <noscript><p class="noscript">The bench needs JavaScript. The scripts and images below still download without it.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- modules -->
+    <section class="section" id="modules">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">02 — The archive</p>
+            <h2>Six folders, <em>all the way through</em>.</h2>
+          </div>
+          <p class="section-sub">Each module keeps the lab's own logic and task list, shows a real result, and links straight into the bench with the right image and operator already loaded.</p>
+        </div>
+        <div class="module-list" id="module-list"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- matching -->
+    <section class="section section-alt" id="matching">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">03 — Recognition</p>
+            <h2>One number is <em>enough</em>.</h2>
+          </div>
+          <p class="section-sub">The object-matching lab reduces each silhouette to a single circularity value, then picks the nearest model. This classifier runs here, on the eighteen original query frames.</p>
+        </div>
+        <div class="match-layout reveal">
+          <div class="model-panel">
+            <span class="eyebrow">The models</span>
+            <div class="model-list" id="model-list"></div>
+            <p class="model-note">R<sub>c</sub> = 2√(πA) / L, with L the longest chord between boundary pixels. Scale does not matter: area and L grow together.</p>
+          </div>
+          <div class="match-panel">
+            <div class="match-head">
+              <div>
+                <span class="eyebrow">The queries</span>
+                <p id="match-summary">Measuring…</p>
+              </div>
+              <button type="button" class="btn btn-quiet" id="match-run">Re-run</button>
+            </div>
+            <div class="match-grid" id="match-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- plates -->
+    <section class="section" id="plates">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">04 — Plates</p>
+            <h2>The <em>evidence</em>.</h2>
+          </div>
+          <p class="section-sub">Report figures from the original upload, screenshots of the MATLAB sessions, and plates recomputed for this page. Click any plate to enlarge it.</p>
+        </div>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- reference -->
+    <section class="section section-alt" id="reference">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">05 — Reference</p>
+            <h2>The maths, <em>side by side</em>.</h2>
+          </div>
+          <p class="section-sub">The fourteen formulas the archive keeps returning to, with the MATLAB call that implements each one.</p>
+        </div>
+        <div class="reference-grid" id="reference-grid"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ files -->
+    <section class="section" id="files">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">06 — Files</p>
+            <h2>Take the originals <em>with you</em>.</h2>
+          </div>
+          <p class="section-sub">The MATLAB sources, the Lab 8 report and the curated image set. Everything the bench uses is here; the repository has the rest.</p>
+        </div>
+
+        <div class="download-grid reveal">
+          <a class="download-card featured" href="assets/files/dip-matlab-scripts.zip" download>
+            <span class="download-icon" aria-hidden="true">ZIP</span>
+            <span class="download-body">
+              <b>MATLAB scripts</b>
+              <span>All nine .m files, folder structure preserved</span>
+            </span>
+            <span class="download-size">7.5 KB ↓</span>
+          </a>
+          <a class="download-card" href="assets/files/dip-image-set.zip" download>
+            <span class="download-icon" aria-hidden="true">ZIP</span>
+            <span class="download-body">
+              <b>Image set</b>
+              <span>The 23 working frames plus the restored originals</span>
+            </span>
+            <span class="download-size">1.3 MB ↓</span>
+          </a>
+          <a class="download-card" href="assets/files/lab8-binarization-report.pdf" download>
+            <span class="download-icon" aria-hidden="true">PDF</span>
+            <span class="download-body">
+              <b>Lab 8 report</b>
+              <span>Binarization, with the original MATLAB figures</span>
+            </span>
+            <span class="download-size">236 KB ↓</span>
+          </a>
+        </div>
+
+        <div class="files-layout reveal">
+          <div class="script-list-wrap">
+            <div class="list-head"><span class="eyebrow">Scripts</span><span>folder / file</span></div>
+            <ul class="script-list">
+              <li><a href="assets/files/matlab/calourChannels.m" download><span>colourChannels</span><code>calourChannels.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/morphologicalOps.m" download><span>MorphologicalOperations</span><code>morphologicalOps.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/morphOps2.m" download><span>MorphologicalOperations2</span><code>morphOps2.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/hough.m" download><span>HoughTransform</span><code>hough.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/circularity.m" download><span>objectMatching</span><code>circularity.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/objectMatching.m" download><span>objectMatching</span><code>objectMatching.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/binarization.m" download><span>Binarization</span><code>binarization.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/clusterKittler.m" download><span>Binarization</span><code>clusterKittler.m</code><i>↓</i></a></li>
+              <li><a href="assets/files/matlab/entropyYen.m" download><span>Binarization</span><code>entropyYen.m</code><i>↓</i></a></li>
+            </ul>
+          </div>
+          <div class="clone-card">
+            <span class="eyebrow">The repository</span>
+            <p>One commit, six folders, no build step. Clone it, or browse the originals on GitHub.</p>
+            <div class="clone-command"><code>git clone https://github.com/umutalperencengiz/Digital-Image-Processing-Labs.git</code><button type="button" id="copy-clone" aria-label="Copy clone command">Copy</button></div>
+            <a class="text-link" href="https://github.com/umutalperencengiz/Digital-Image-Processing-Labs" target="_blank" rel="noopener">Open on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <p class="provenance reveal" id="provenance"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <span class="brand-word small">DIP<em>/</em>LABS</span>
+        <p>A browser bench for a MATLAB image-processing archive. Built from the original scripts, images and report plates.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#bench">Bench</a>
+        <a href="#modules">Modules</a>
+        <a href="#plates">Plates</a>
+        <a href="#files">Files</a>
+        <a href="https://github.com/umutalperencengiz/Digital-Image-Processing-Labs" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+    <div class="wrap foot-base">
+      <span>Umut Alperen Cengiz · 2026</span>
+      <span>No trackers. No uploads. Every pixel is processed locally.</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged plate">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close plate">×</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/data/images.js"></script>
+  <script src="assets/js/labs.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

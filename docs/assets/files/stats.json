@@ -1,0 +1,12 @@
+{
+  "modules": 6,
+  "images": 23,
+  "scripts": 9,
+  "plates": 12,
+  "queries": 18,
+  "sizes": {
+    "scripts": 7506,
+    "images": 1253548,
+    "pdf": 236165
+  }
+}
